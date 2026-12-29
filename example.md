@@ -100,7 +100,7 @@ func main() {
 
 ---
 layout: image-right
-image: https://picsum.photos/seed/bear-right/1920/1080
+image: /demo/ridge.svg
 ---
 
 # Картинка справа
@@ -113,7 +113,7 @@ kubectl get pods -A | grep -v Running
 
 ---
 layout: image-left
-image: https://picsum.photos/seed/bear-left/1920/1080
+image: /demo/forest.svg
 ---
 
 # Картинка слева
@@ -122,7 +122,7 @@ image: https://picsum.photos/seed/bear-left/1920/1080
 
 ---
 layout: image
-image: https://picsum.photos/seed/bear-full/1920/1080
+image: /demo/lake.svg
 dim: true
 ---
 
@@ -280,9 +280,9 @@ layout: quote
 
 ---
 layout: 3-images
-imageLeft: https://picsum.photos/seed/bear-a/900/1200
-imageTopRight: https://picsum.photos/seed/bear-b/1200/700
-imageBottomRight: https://picsum.photos/seed/bear-c/1200/700
+imageLeft: /demo/forest.svg
+imageTopRight: /demo/ridge.svg
+imageBottomRight: /demo/lake.svg
 ---
 
 ---

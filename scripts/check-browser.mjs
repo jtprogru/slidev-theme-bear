@@ -105,14 +105,17 @@ const fixture = mkdtempSync(join(tmpdir(), 'bear-test-'))
 const failures = []
 page.setDefaultTimeout(5000)
 page.on('pageerror', e => failures.push(e.message))
-page.on('requestfailed', r => r.resourceType() === 'font' && failures.push(r.url()))
+page.on('requestfailed', (request) => {
+  if (['font', 'image'].includes(request.resourceType()))
+    failures.push(request.url())
+})
 await page.addInitScript(() => localStorage.setItem('slidev-wake-lock', 'false'))
 await page.route('**/*', (route) => {
   const { origin, pathname } = new URL(route.request().url())
-  if (origin === 'https://picsum.photos')
-    return route.fulfill({ path: 'scripts/public/test.svg' })
-  if (origin !== 'http://localhost')
+  if (origin !== 'http://localhost') {
+    failures.push(`Внешний запрос: ${route.request().url()}`)
     return route.abort()
+  }
   const file = pathname.replace(/^\/test\//, '/').replace(/^\/\d*$/, '/index.html')
   return route.fulfill({ path: join(pathname.startsWith('/test/') ? fixture : 'dist', file) })
 })

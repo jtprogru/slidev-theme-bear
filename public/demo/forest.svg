@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <path id="fir" d="M0 0-48 108h22l-52 98h35l-65 115h216L43 206h35l-52-98h22Z"/>
+  </defs>
+  <rect width="960" height="640" fill="#96ccdd"/>
+  <path fill="#209fb5" d="M0 120Q370 490 960 170V640H0Z"/>
+  <g fill="#0b7285">
+    <use href="#fir" x="180" y="114"/><use href="#fir" x="500" y="85"/><use href="#fir" x="730" y="140"/>
+    <path d="M0 470Q520 270 960 370V640H0Z"/>
+  </g>
+  <g fill="#2d4f5c">
+    <use href="#fir" transform="translate(345 155) scale(1.3)"/><use href="#fir" x="620" y="245"/><use href="#fir" x="845" y="205"/>
+    <path d="M0 390Q480 590 960 450V640H0Z"/>
+  </g>
+</svg>
