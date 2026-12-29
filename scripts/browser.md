@@ -90,3 +90,13 @@ mascot: false
 ---
 
 # Без маскота
+
+---
+layout: image
+image: '#ffffff'
+dim: true
+---
+
+# Светлый фон
+
+Текст поверх затемнения.

@@ -53,7 +53,7 @@ Slidev разворачивает `bear` в имя пакета `slidev-theme-be
 | `bullets` | Список тезисов | — |
 | `code` | Код крупным планом (howto) | — |
 | `image-right` / `image-left` | Текст + картинка сбоку | `image:` |
-| `image` | Картинка во весь экран | `image:`, `dim: true` |
+| `image` | Фон во весь экран | `image: /photo.webp` или `image: '#ffffff'`; `dim: true` затемняет фон под белым текстом |
 | `3-images` | Три изображения | `imageLeft:`, `imageTopRight:`, `imageBottomRight:` |
 | `fact` / `big-metric` | Крупная цифра/факт | — |
 | `statement` | Одна мысль на весь экран | — |

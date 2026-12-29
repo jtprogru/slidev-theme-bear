@@ -162,7 +162,7 @@ try {
   await open(1)
   await press('button')
   await page.locator('#slide-content .intro:visible').waitFor()
-  for (let n = 1; n <= 9; n++) {
+  for (let n = 1; n <= 10; n++) {
     await open(`test/${n}`)
     await checkModes()
     if (n === 1) {
@@ -187,6 +187,8 @@ try {
       assert.deepEqual(await layout.locator('div').evaluateAll(els => els.map(el => getComputedStyle(el).fontSize)), ['20px', '36px', '60px', '96px', '60px'])
     if (n === 9)
       assert.equal(await layout.locator('.bear-mascot').count(), 0)
+    if (n === 10)
+      assert.equal(await layout.locator('h1').evaluate(el => getComputedStyle(el).color), 'rgb(255, 255, 255)')
   }
   assert.deepEqual(failures, [])
   console.log('✓ Chromium: обе схемы, повышенный контраст, геометрия, навигация')
