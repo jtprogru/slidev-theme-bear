@@ -53,13 +53,13 @@
   },
   "dependencies": {
     "@iconify-json/carbon": "^1.2.27",
-    "@slidev/types": "^53.0.0",
+    "@slidev/types": "^53.7.0",
     "tm-themes": "^1.12.11"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^9.5.1",
     "@jtprogru/mishka-ds": "github:jtprogru/mishka-ds#56951198e5df735fcba6c226176826f382967120",
-    "@slidev/cli": "^53.0.0",
+    "@slidev/cli": "^53.7.0",
     "eslint": "^10.11.0",
     "playwright-chromium": "^1.63.0"
   },
