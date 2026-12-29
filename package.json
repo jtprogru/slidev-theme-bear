@@ -1,7 +1,7 @@
 {
   "name": "slidev-theme-bear",
   "type": "module",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "«Мишка на сервере» — инженерная тема для Slidev: холодная приглушённая палитра catppuccin, один акцент Sapphire, Shiki, IBM Plex Sans + Iosevka из mishka-ds",
   "author": "Mikhail Savin <jtprogru@gmail.com> (https://jtprog.ru)",
