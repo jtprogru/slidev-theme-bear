@@ -7,7 +7,6 @@ info: |
 favicon: /brand/favicon-light.svg
 class: text-center
 transition: slide-left
-mdc: true
 layout: cover
 mascot: true
 ---
