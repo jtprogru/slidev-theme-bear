@@ -60,7 +60,7 @@
     "@antfu/eslint-config": "^9.5.1",
     "@jtprogru/mishka-ds": "github:jtprogru/mishka-ds#56951198e5df735fcba6c226176826f382967120",
     "@slidev/cli": "^53.0.0",
-    "eslint": "^10.11.0",
+    "eslint": "^10.17.0",
     "playwright-chromium": "^1.63.0"
   },
   "overrides": {
