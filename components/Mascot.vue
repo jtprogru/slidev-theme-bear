@@ -22,8 +22,12 @@ const props = withDefaults(defineProps<{
   src: '',
 })
 
-const url = props.src ? resolveAssetUrl(props.src) : ''
-const px = typeof props.size === 'number' ? `${props.size}px` : props.size
+const url = props.src
+  ? resolveAssetUrl(props.src)
+  : ''
+const px = typeof props.size === 'number'
+  ? `${props.size}px`
+  : props.size
 </script>
 
 <template>

@@ -15,7 +15,9 @@ const props = withDefaults(defineProps<{
   size: 24,
 })
 
-const px = typeof props.size === 'number' ? `${props.size}px` : props.size
+const px = typeof props.size === 'number'
+  ? `${props.size}px`
+  : props.size
 </script>
 
 <template>

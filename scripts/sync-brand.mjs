@@ -81,7 +81,9 @@ function tintMascot(svg, { ink, paper }) {
       decl.push(`${prop}:${value}`)
       return ''
     })
-    return decl.length ? rest.replace(/\s*(\/?)>$/, ` style="${decl.join(';')}"$1>`) : tag
+    return decl.length
+      ? rest.replace(/\s*(\/?)>$/, ` style="${decl.join(';')}"$1>`)
+      : tag
   })
   const left = [ink, paper].filter(hex => out.toLowerCase().includes(`"${hex.toLowerCase()}"`))
   if (left.length)
@@ -124,7 +126,11 @@ for (const name of COPY) {
 }
 
 const ident = name => name.replace(/\.svg$/, '').replace(/-(\w)/g, (_, c) => c.toUpperCase())
-const inline = name => name === 'mascot.svg' ? tintMascot(raw.get(name), mascotTones(src)) : raw.get(name)
+function inline(name) {
+  return name === 'mascot.svg'
+    ? tintMascot(raw.get(name), mascotTones(src))
+    : raw.get(name)
+}
 
 const module = `// СГЕНЕРИРОВАНО scripts/sync-brand.mjs из ${version} — не править руками.
 // Знак и логотип нужны инлайном в DOM: их заливка — currentColor, внутри <img>
