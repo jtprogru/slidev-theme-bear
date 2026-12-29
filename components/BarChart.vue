@@ -33,8 +33,7 @@ function width(value: number) {
 }
 
 const summary = computed(() =>
-  props.items.map(i => `${i.label}: ${i.value}${props.unit}`).join(', '),
-)
+  props.items.map(i => `${i.label}: ${i.value}${props.unit}`).join(', '))
 </script>
 
 <template>

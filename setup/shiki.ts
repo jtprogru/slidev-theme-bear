@@ -5,7 +5,10 @@ import syntax from '../vendor/mishka-ds/syntax.json'
 
 function bearTheme(base: typeof catppuccinLatte, type: keyof typeof syntax) {
   const colors = syntax[type]
-  const rule = (role: keyof typeof colors, ...scope: string[]) => ({ scope, settings: { foreground: colors[role] } })
+  const rule = (role: keyof typeof colors, ...scope: string[]) => ({
+    scope,
+    settings: { foreground: colors[role] },
+  })
 
   // У Catppuccin комментарии и пунктуация одного цвета. Сохраняем начертания,
   // но назначаем цвета по областям TextMate, а не заменой исходных оттенков.
@@ -20,7 +23,10 @@ function bearTheme(base: typeof catppuccinLatte, type: keyof typeof syntax) {
     tokenColors: [
       ...base.tokenColors
         .filter(({ settings }) => settings.fontStyle != null)
-        .map(({ scope, settings }) => ({ scope, settings: { fontStyle: settings.fontStyle } })),
+        .map(({ scope, settings }) => ({
+          scope,
+          settings: { fontStyle: settings.fontStyle },
+        })),
       rule('syn-keyword', 'keyword', 'storage', 'entity.name.tag'),
       rule('syn-string', 'string', 'punctuation.definition.string', 'constant.character.escape'),
       rule('syn-number', 'constant.numeric'),

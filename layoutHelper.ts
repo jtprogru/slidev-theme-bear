@@ -12,14 +12,18 @@ export function resolveAssetUrl(url: string) {
 export function handleBackground(background?: string, dim = false): CSSProperties {
   if (!background || ['#', 'rgb', 'hsl'].some(prefix => background.startsWith(prefix))) {
     return {
-      backgroundColor: dim ? `color-mix(in srgb, black 60%, ${background || 'var(--bg)'})` : background,
+      backgroundColor: dim
+        ? `color-mix(in srgb, black 60%, ${background || 'var(--bg)'})`
+        : background,
     }
   }
 
   const image = `url("${resolveAssetUrl(background)}")`
   return {
     color: 'white',
-    backgroundImage: dim ? `linear-gradient(#0009, #000b), ${image}` : image,
+    backgroundImage: dim
+      ? `linear-gradient(#0009, #000b), ${image}`
+      : image,
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'center',
     backgroundSize: 'cover',

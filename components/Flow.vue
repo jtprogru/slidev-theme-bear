@@ -51,14 +51,19 @@ const CHAR = 7.2 // ширина знака моноширинной подпи�
 const LABEL_PAD = 12
 
 const columns = computed(() => props.nodes.map(col =>
-  (Array.isArray(col) ? col : [col]).map(n => typeof n === 'string' ? { label: n } : n),
-))
+  (Array.isArray(col)
+    ? col
+    : [col]).map(n => typeof n === 'string'
+    ? { label: n }
+    : n)))
 
 const edges = computed(() => columns.value.slice(1).map((_, i): FlowEdge => {
   const e = props.edges?.[i]
   if (e == null)
     return {}
-  return typeof e === 'string' ? { label: e || undefined } : e
+  return typeof e === 'string'
+    ? { label: e || undefined }
+    : e
 }))
 
 const stackHeight = (n: number) => n * ROW + (n - 1) * GAP
@@ -85,13 +90,26 @@ function geometry(a: number, b: number, edge: FlowEdge): Geometry {
   const left = centers(a, h)
   const right = centers(b, h)
   const text = edge.label
-  const seg = Math.max(MIN_SEG, text ? text.length * CHAR + 2 * LABEL_PAD : 0)
-  const all = [...left, ...right]
+  const seg = Math.max(MIN_SEG, text
+    ? text.length * CHAR + 2 * LABEL_PAD
+    : 0)
+  const all = [
+    ...left,
+    ...right,
+  ]
   const bus = (x: number) => `M${x},${Math.min(...all)} V${Math.max(...all)}`
 
   if (a === 1 && b === 1) {
     const y = h / 2
-    return { w: seg, h, lines: [], arrows: [`M0,${y} H${seg - 1}`], label: text ? { x: seg / 2, y: y - 7, text } : undefined }
+    return {
+      w: seg,
+      h,
+      lines: [],
+      arrows: [`M0,${y} H${seg - 1}`],
+      label: text
+        ? { x: seg / 2, y: y - 7, text }
+        : undefined,
+    }
   }
 
   if (b === 1) {
@@ -100,9 +118,14 @@ function geometry(a: number, b: number, edge: FlowEdge): Geometry {
     return {
       w,
       h,
-      lines: [...left.map(ly => `M0,${ly} H${STUB}`), bus(STUB)],
+      lines: [
+        ...left.map(ly => `M0,${ly} H${STUB}`),
+        bus(STUB),
+      ],
       arrows: [`M${STUB},${y} H${w - 1}`],
-      label: text ? { x: STUB + seg / 2, y: y - 7, text } : undefined,
+      label: text
+        ? { x: STUB + seg / 2, y: y - 7, text }
+        : undefined,
     }
   }
 
@@ -112,20 +135,32 @@ function geometry(a: number, b: number, edge: FlowEdge): Geometry {
     return {
       w,
       h,
-      lines: [`M0,${y} H${seg}`, bus(seg)],
+      lines: [
+        `M0,${y} H${seg}`,
+        bus(seg),
+      ],
       arrows: right.map(ry => `M${seg},${ry} H${w - 1}`),
-      label: text ? { x: seg / 2, y: y - 7, text } : undefined,
+      label: text
+        ? { x: seg / 2, y: y - 7, text }
+        : undefined,
     }
   }
 
-  const w = Math.max(2 * STUB, text ? text.length * CHAR + 2 * LABEL_PAD : 0)
+  const w = Math.max(2 * STUB, text
+    ? text.length * CHAR + 2 * LABEL_PAD
+    : 0)
   const x = w / 2
   return {
     w,
     h,
-    lines: [...left.map(ly => `M0,${ly} H${x}`), bus(x)],
+    lines: [
+      ...left.map(ly => `M0,${ly} H${x}`),
+      bus(x),
+    ],
     arrows: right.map(ry => `M${x},${ry} H${w - 1}`),
-    label: text ? { x, y: Math.min(...all) - 9, text } : undefined,
+    label: text
+      ? { x, y: Math.min(...all) - 9, text }
+      : undefined,
   }
 }
 
@@ -142,7 +177,9 @@ const summary = computed(() => columns.value.map((col, i) => {
   if (i === 0)
     return names
   const label = edges.value[i - 1].label
-  return `${label ? `→ ${label} →` : '→'} ${names}`
+  return `${label
+    ? `→ ${label} →`
+    : '→'} ${names}`
 }).join(' '))
 </script>
 

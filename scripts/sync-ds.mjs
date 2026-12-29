@@ -21,22 +21,47 @@ const files = new Map()
 function include(name) {
   files.set(name, readFileSync(join(src, 'dist', name)))
 }
-for (const name of ['styles/tokens.css', 'styles/themes-scoped.css', 'styles/fonts.css', 'unocss/index.js', 'fonts/LICENSE-ibm-plex-sans.txt', 'fonts/LICENSE-iosevka.txt'])
+for (const name of [
+  'styles/tokens.css',
+  'styles/themes-scoped.css',
+  'styles/fonts.css',
+  'unocss/index.js',
+  'fonts/LICENSE-ibm-plex-sans.txt',
+  'fonts/LICENSE-iosevka.txt',
+])
   include(name)
 const fonts = files.get('styles/fonts.css').toString().matchAll(/url\(['"]?\.\.\/(fonts\/[\w-]+\/[\w-]+\.woff2)['"]?\)/g)
 for (const [, name] of fonts)
   include(name)
 for (const family of ['ibm-plex-sans', 'iosevka']) {
-  if (![...files.keys()].some(name => name.startsWith(`fonts/${family}/`)))
+  if (![
+    ...files.keys(),
+  ].some(name => name.startsWith(`fonts/${family}/`))) {
     throw new Error(`В fonts.css нет локальных шрифтов ${family}`)
+  }
 }
 
 const { color } = JSON.parse(readFileSync(join(src, 'tokens/tokens.json'), 'utf8'))
-const roles = ['keyword', 'string', 'number', 'constant', 'comment', 'function', 'type', 'variable', 'operator', 'meta']
+const roles = [
+  'keyword',
+  'string',
+  'number',
+  'constant',
+  'comment',
+  'function',
+  'type',
+  'variable',
+  'operator',
+  'meta',
+]
 const syntax = {}
 for (const scheme of ['light', 'dark']) {
   syntax[scheme] = {}
-  for (const key of ['code-bg', 'code-fg', ...roles.map(role => `syn-${role}`)]) {
+  for (const key of [
+    'code-bg',
+    'code-fg',
+    ...roles.map(role => `syn-${role}`),
+  ]) {
     const value = color[scheme][key]
     if (!/^#[a-f0-9]{6}$/i.test(value))
       throw new Error(`Нет цвета ${scheme}.${key}`)

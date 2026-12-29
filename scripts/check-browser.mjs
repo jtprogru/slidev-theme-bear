@@ -15,13 +15,17 @@ async function inspect(slide) {
     const [r, g, b, alpha] = ctx.getImageData(0, 0, 1, 1).data
     if (alpha !== 255)
       throw new Error('Нет непрозрачного фона')
-    const linear = v => v <= 10 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4
+    const linear = v => v <= 10
+      ? v / 3294.6
+      : ((v / 255 + 0.055) / 1.055) ** 2.4
     return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b) + 0.05
   }
   const errors = []
   const layout = slide.querySelector('.slidev-layout')
   const bounds = canvas.getBoundingClientRect()
-  const obstacles = [...canvas.querySelectorAll('.bear-footer, .bear-mascot, .bear-logo')].filter(el => el.checkVisibility())
+  const obstacles = [
+    ...canvas.querySelectorAll('.bear-footer, .bear-mascot, .bear-logo'),
+  ].filter(el => el.checkVisibility())
   if (canvas.offsetWidth !== 980 || canvas.offsetHeight !== 552)
     errors.push('Холст не 980 × 552')
   const grid = slide.querySelector('.grid.grid-cols-2')
@@ -44,11 +48,16 @@ async function inspect(slide) {
   const more = matchMedia('(prefers-contrast: more)').matches
   for (const pre of layout.querySelectorAll('pre.slidev-code')) {
     const code = getComputedStyle(pre)
-    const colors = new Set([...pre.querySelectorAll('.line span')].map(el => hex(getComputedStyle(el).color)))
+    const colors = new Set([
+      ...pre.querySelectorAll('.line span'),
+    ].map(el => hex(getComputedStyle(el).color)))
     if (hex(code.backgroundColor) !== token('code-bg') || !code.fontFamily.includes('Iosevka'))
       errors.push(`Код: ${code.backgroundColor} вместо ${token('code-bg')} или неверный шрифт ${code.fontFamily}`)
-    if (more ? colors.size !== 1 || !colors.has('#ffffff') : colors.size < 2)
+    if (more
+      ? colors.size !== 1 || !colors.has('#ffffff')
+      : colors.size < 2) {
       errors.push(`Неверная палитра Shiki: ${[...colors]}`)
+    }
   }
   for (const el of layout.querySelectorAll('.text-link')) {
     if (hex(getComputedStyle(el).color) !== token('accent'))
@@ -60,7 +69,10 @@ async function inspect(slide) {
   }
   if (layout.querySelector('.bear-flow__line')?.getAnimations().length)
     errors.push('Анимация при reduced motion')
-  for (const el of [layout, ...layout.querySelectorAll('pre, .bear-flow__row, .bear-bars')]) {
+  for (const el of [
+    layout,
+    ...layout.querySelectorAll('pre, .bear-flow__row, .bear-bars'),
+  ]) {
     if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
       errors.push(`Переполнение: ${el.className}`)
   }
@@ -98,7 +110,9 @@ async function inspect(slide) {
     ctx.globalAlpha = 1
     const fg = luminance()
     const ratio = Math.max(bg / fg, fg / bg)
-    const large = Number.parseFloat(text.fontSize) >= (Number(text.fontWeight) >= 700 ? 18.67 : 24)
+    const large = Number.parseFloat(text.fontSize) >= (Number(text.fontWeight) >= 700
+      ? 18.67
+      : 24)
     if (ratio < (large ? 3 : 4.5))
       errors.push(`${node.data}: ${text.color}, ${ratio.toFixed(2)}:1`)
   }
@@ -123,7 +137,11 @@ await page.route('**/*', (route) => {
     return route.abort()
   }
   const file = pathname.replace(/^\/test\//, '/').replace(/^\/\d*$/, '/index.html')
-  return route.fulfill({ path: join(pathname.startsWith('/test/') ? fixture : 'dist', file) })
+  return route.fulfill({
+    path: join(pathname.startsWith('/test/')
+      ? fixture
+      : 'dist', file),
+  })
 })
 
 const layout = page.locator('#slide-content .slidev-layout:visible')
@@ -151,13 +169,24 @@ async function press(selector) {
 }
 
 try {
-  execFileSync('slidev', ['build', 'scripts/browser.md', '--base', '/test/', '--out', fixture], { stdio: ['ignore', 'ignore', 'inherit'] })
+  execFileSync('slidev', [
+    'build',
+    'scripts/browser.md',
+    '--base',
+    '/test/',
+    '--out',
+    fixture,
+  ], {
+    stdio: ['ignore', 'ignore', 'inherit'],
+  })
   for (let n = 1; n <= 23; n++) {
     await open(n)
     await checkModes()
     if ([5, 6, 7].includes(n)) {
       const code = layout.locator('pre.slidev-code')
-      assert.equal(await code.evaluate(el => getComputedStyle(el).fontSize), n === 6 ? '18px' : '16px')
+      assert.equal(await code.evaluate(el => getComputedStyle(el).fontSize), n === 6
+        ? '18px'
+        : '16px')
       assert(await code.locator('.line span').count())
     }
     if (n === 9)
