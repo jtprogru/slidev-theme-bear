@@ -17,7 +17,6 @@ const px = typeof props.size === 'number' ? `${props.size}px` : props.size
 </script>
 
 <template>
-  <!-- eslint-disable-next-line vue/no-v-html -->
   <span
     class="bear-logo inline-block align-middle select-none"
     :style="{ height: px }"

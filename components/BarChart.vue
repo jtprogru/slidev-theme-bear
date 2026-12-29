@@ -57,15 +57,8 @@ const summary = computed(() =>
 
 <style scoped>
 .bear-bars {
-  --bar: var(--chart-neutral);
-  --bar-hl: var(--accent-700);
-
   display: grid;
   grid-template-columns: max-content 1fr;
-}
-
-html.dark .bear-bars {
-  --bar-hl: var(--accent-300);
 }
 
 .bear-bars__row {
@@ -92,8 +85,8 @@ html.dark .bear-bars {
 .bear-bars__bar {
   display: block;
   height: 24px;
-  border-radius: 0 4px 4px 0;
-  background: var(--bar);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--chart-neutral);
 }
 
 .bear-bars__value {
@@ -103,11 +96,11 @@ html.dark .bear-bars {
 
 .is-highlight .bear-bars__label,
 .is-highlight .bear-bars__value {
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: var(--fg);
 }
 
 .is-highlight .bear-bars__bar {
-  background: var(--bar-hl);
+  background: var(--accent);
 }
 </style>

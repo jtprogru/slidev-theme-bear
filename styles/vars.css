@@ -1,102 +1,17 @@
-/*
- * Бренд-токены темы «Мишка на сервере» (BRANDING §2, версия 0.2).
- * Принцип: полностью холодная приглушённая палитра catppuccin
- * (Latte на свету, Macchiato в темноте), один акцент — Sapphire.
- * Теплота бренда живёт в маскоте, tone of voice и обложках, а не в цвете.
- *
- * Все текстовые пары прогнаны через WebAIM Contrast Checker, ≥ AA (BRANDING §8).
- * Где catppuccin-тон не проходит AA для текста, применена затемнённая ступень
- * вне палитры (документ это санкционирует — так же выведен --accent-700).
- */
-
+/* Адаптер Slidev. Общие роли и переключение схем — в vendor/mishka-ds. */
 :root {
-  /* ── Акцентная шкала Sapphire (один тон, разные роли) ──────────────────
-   * accent-300 нужен только на тёмной теме (ссылки); на свету не используется.
-   * accent-400 декоративный: полоски, бордеры, иконки, hover — не текст.
-   * accent-700 затемнён вручную вне палитры: Latte Sapphire не проходит AA
-   * для body-текста (BRANDING §2). WebAIM: 4.93 на base, 4.59 на mantle — AA. */
-  --accent-300: #7dc4e4; /* ссылки/акцент-текст на ТЁМНОЙ теме (AAA) */
-  --accent-400: #209fb5; /* брендовый/декоративный акцент (Latte Sapphire) */
-  --accent-600: #209fb5; /* ссылки на светлом — только крупный текст (AA large) */
-  --accent-700: #0b7285; /* ссылки/акцент-текст на светлом (обычный размер) — AA */
-
-  /* ── Нейтральная база (light · Latte) ──────────────────────────────────
-   * Фон страницы — base, карточки/код — mantle (чуть глубже): блоки кода
-   * берут фон из --bg-elev (см. --slidev-code-background), так что они всегда
-   * согласованы с подложкой карточек, а не с фоном Shiki-темы (BRANDING §4). */
-  --bg: #eff1f5;       /* base — фон страницы */
-  --bg-elev: #e6e9ef;  /* mantle — карточки, callout-подложки, код */
-  --fg: #4c4f69;       /* text — основной текст (WebAIM 7.06 на base — AA) */
-  --fg-muted: #5c5f77; /* subtext1 — мета, даты, номера (5.52 на base — AA);
-                          subtext0 не проходил AA, взята следующая тёмная ступень */
-  --border: #ccd0da;   /* surface0 — разделители, рамки */
-
-  /* ── Семантика callouts (light · Latte) ────────────────────────────────
-   * --c-*      — цвет декоративной полоски и тинтованной подложки (тон Latte).
-   * --c-*-text — цвет заголовка/иконки: затемнён до AA на подложке (mantle),
-   *              потому что яркие тона Latte для текста контраст не держат.
-   * note — Lavender, а не Blue: Blue слишком близок к Sapphire (BRANDING §2). */
-  --c-note: #7287fd;      /* Lavender */
-  --c-tip: #40a02b;       /* Green */
-  --c-important: #8839ef; /* Mauve */
-  --c-warn: #fe640b;      /* Peach */
-  --c-danger: #d20f39;    /* Red */
-
-  --c-note-text: #3d47c9;      /* WebAIM 5.86 — AA */
-  --c-tip-text: #2e7320;       /* WebAIM 4.81 — AA */
-  --c-important-text: #7a30d6; /* WebAIM 5.36 — AA */
-  --c-warn-text: #9a3f0a;      /* WebAIM 5.58 — AA */
-  --c-danger-text: #bd0d33;    /* WebAIM 5.28 — AA */
-
-  /* ── Графика (WCAG 1.4.11: ≥ 3:1 к фону, не текст) ─────────────────────
-   * chart-neutral — «тихий» ряд BarChart: fg-muted 75% поверх bg, литералом,
-   * чтобы его видел scripts/check-contrast.mjs. При 70% было 2.99:1 — мимо.
-   * Выделенный столбец и рёбра Flow берут текстовые accent-700/300 и fg-muted:
-   * они и так проверены на 4.5:1. Категориальные ряды — --chart-1…8 из mishka-ds,
-   * тема их пока не выставляет. */
-  --chart-neutral: #818497;    /* 3.27 на base, 3.04 на mantle */
-
-  /* ── Маскот: два тона из системы (mishka-ds BRAND.md §3) ───────────────
-   * Чернила — шкала c-warn-text, бумага — фон страницы. Ссылки, а не литералы:
-   * маскот вставляется инлайном и перекрашивается вместе с темой. Колода может
-   * переопределить оба, например --mascot-ink: var(--fg-muted) для монохрома. */
+  --slidev-theme-primary: var(--accent-400);
   --mascot-ink: var(--c-warn-text);
   --mascot-paper: var(--bg);
 
-  /* ── Маппинг на переменные ядра Slidev ─────────────────────────────── */
-  --slidev-theme-primary: var(--accent-400);
-  --slidev-code-background: var(--bg-elev);
+  /* Нейтральная серия BarChart: ≥ 3:1 и на слайде, и на карточке. */
+  --chart-neutral: #818497;
 }
 
 html.dark {
-  /* Macchiato: холоднее и контрастнее Frappe для длинных code-полотен.
-   * На тёмной теме все тона проходят AA как текст — затемнённые ступени
-   * не нужны, --c-*-text совпадает с цветом полоски. */
-  --bg: #24273a;       /* base — фон страницы */
-  --bg-elev: #1e2030;  /* mantle — карточки, callout-подложки, код */
-  --fg: #cad3f5;       /* text (WebAIM 9.91 — AAA) */
-  --fg-muted: #a5adcb; /* subtext0 (6.61 — AA) */
-  --border: #363a4f;   /* surface0 */
-
-  /* на тёмной теме декоративный акцент светлеет до Macchiato Sapphire */
-  --accent-400: #7dc4e4;
-
-  --c-note: #b7bdf8;      /* Lavender */
-  --c-tip: #a6da95;       /* Green */
-  --c-important: #c6a0f6; /* Mauve */
-  --c-warn: #f5a97f;      /* Peach */
-  --c-danger: #ed8796;    /* Red */
-
-  --c-note-text: var(--c-note);
-  --c-tip-text: var(--c-tip);
-  --c-important-text: var(--c-important);
-  --c-warn-text: var(--c-warn);
-  --c-danger-text: var(--c-danger);
-
-  --chart-neutral: #858ca7;    /* fg-muted 75% поверх bg — 4.42 на base */
+  --chart-neutral: #858ca7;
 }
 
-/* Фон и цвет текста страницы берём из токенов (обе темы). */
 html {
   background: var(--bg);
   color: var(--fg);

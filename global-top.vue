@@ -44,12 +44,12 @@ const { isPrintWithClicks } = useNav()
 <template>
   <footer
     v-if="!hidden"
-    class="bear-footer absolute bottom-0 left-0 right-0 px-16 pb-3
-           flex items-center gap-3 text-xs select-none pointer-events-none z-10"
-    :style="{ color: 'var(--fg-muted)' }"
+    class="bear-footer absolute bottom-0 left-0 right-0 px-[var(--slide-pad-inline)] py-[var(--gap-sm)]
+           flex items-center gap-[var(--gap-md)] text-sm select-none pointer-events-none z-10"
+    :class="slidev?.nav.currentLayout === 'image' ? 'bg-black/60 text-white' : 'text-subtle'"
   >
-    <BearMark :size="18" class="opacity-90" />
+    <BearMark :size="18" class="shrink-0" />
     <span v-if="title" class="truncate">{{ title }}</span>
-    <span v-if="!isPrintWithClicks" class="ml-auto tabular-nums">{{ $slidev?.nav.currentPage }} / {{ $slidev?.nav.total }}</span>
+    <span v-if="!isPrintWithClicks" class="ml-auto shrink-0 whitespace-nowrap font-mono text-xs tabular-nums">{{ $slidev?.nav.currentPage }} / {{ $slidev?.nav.total }}</span>
   </footer>
 </template>

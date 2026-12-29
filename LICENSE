@@ -40,7 +40,7 @@ Copyright © 2026 Михаил Савин (Mikhail Savin), https://jtprog.ru
 
 В репозитории их нет, они приезжают зависимостями и на них разделы 1–3 не распространяются:
 
-- **PT Sans** и **JetBrains Mono** — пакеты `@fontsource/pt-sans` и `@fontsource/jetbrains-mono`, SIL Open Font License 1.1, права у их авторов;
+- **[IBM Plex Sans](vendor/mishka-ds/fonts/LICENSE-ibm-plex-sans.txt)** и **[Iosevka](vendor/mishka-ds/fonts/LICENSE-iosevka.txt)** — локальные WOFF2 из mishka-ds, SIL Open Font License 1.1, права у их авторов;
 - **catppuccin-latte / catppuccin-macchiato** — тексмейт-темы подсветки из пакета `tm-themes`, лицензии смотри в нём;
 - **иконки Carbon** — `@iconify-json/carbon`, Apache-2.0, © IBM Corp.
 

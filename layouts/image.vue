@@ -18,8 +18,18 @@ const style = computed(() => handleBackground(props.image, props.dim))
 
 <template>
   <div class="slidev-layout image w-full h-full grid" :style="style">
-    <div class="my-auto" :class="{ 'text-white': props.dim }">
+    <div class="my-auto" :class="{ 'bear-image-caption': props.dim }">
       <slot />
     </div>
   </div>
 </template>
+
+<style scoped>
+.bear-image-caption {
+  color: white;
+}
+
+.bear-image-caption :deep(:is(h1, h2, h3, h4, h1 + p, a)) {
+  color: inherit;
+}
+</style>

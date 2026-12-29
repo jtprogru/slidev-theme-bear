@@ -1,6 +1,6 @@
 <template>
   <div class="slidev-layout h-full grid bullets">
-    <div class="pt-18">
+    <div class="my-auto">
       <slot />
     </div>
   </div>

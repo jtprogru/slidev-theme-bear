@@ -22,7 +22,7 @@ space := $(empty) $(empty)
 PREVIEW_RANGE := $(subst $(space),$(comma),$(foreach s,$(PREVIEW_SLIDES),$(lastword $(subst :, ,$(s)))))
 
 .PHONY: help install dev build export screenshot screenshot-dark preview chromium \
-        lint lint-fix contrast brand-sync brand-check check ci clean distclean
+        lint lint-fix contrast brand-sync brand-check ds-sync ds-check browser check ci clean distclean
 
 help: ## Список команд
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -70,8 +70,10 @@ preview: chromium ## Пересобрать превью README в docs/preview 
 		name=$${pair%%:*}; no=$${pair##*:}; \
 		for theme in light dark; do \
 			src="$$tmp/$$theme/$$no.png"; dst="$(PREVIEW_DIR)/$$name-$$theme.png"; \
+			test -s "$$src" || { echo "Нет превью $$src"; exit 1; }; \
 			if command -v sips >/dev/null; then \
-				sips --resampleWidth $(PREVIEW_WIDTH) "$$src" --out "$$dst" >/dev/null; \
+				sips --resampleWidth $(PREVIEW_WIDTH) "$$src" --out "$$tmp/resized.png" >/dev/null; \
+				mv "$$tmp/resized.png" "$$dst"; \
 			elif command -v magick >/dev/null; then \
 				magick "$$src" -resize $(PREVIEW_WIDTH)x "$$dst"; \
 			else \
@@ -92,18 +94,33 @@ contrast: node_modules ## Проверка контраста WCAG AA
 
 # MISHKA_DS из командной строки make пробрасывает в окружение скрипта сам.
 brand-sync: node_modules ## Синхронизировать айдентику из mishka-ds: make brand-sync MISHKA_DS=../mishka-ds
-	$(NPM) run brand:sync
+	$(NPM) run brand:sync -- --check-source
 
 # То же, что шаг CI после npm ci. Синхронизированные файлы остаются в дереве:
 # если проверка упала, дифф и есть починка, его остаётся закоммитить.
 brand-check: brand-sync ## Закоммиченная айдентика совпадает с mishka-ds
-	@git diff --exit-code -- public/brand components/brandAssets.ts \
-		&& echo "✓ public/brand и components/brandAssets.ts в синхроне с mishka-ds" \
-		|| { echo "✗ айдентика отстала от mishka-ds — закоммить дифф выше"; exit 1; }
+	@test -z "$$(git status --porcelain -- public/brand components/brandAssets.ts)" || { git status --short -- public/brand components/brandAssets.ts; exit 1; }
+
+ds-sync: ## Обновить снимок: make ds-sync MISHKA_DS=../mishka-ds
+	$(NPM) run ds:sync
+
+ds-check: ## Пересобрать DS из lock в чистом клоне и сверить снимок
+	@set -e; \
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	sha=$$(node -p "require('./package-lock.json').packages['node_modules/@jtprogru/mishka-ds'].resolved.split('#')[1]"); \
+	git clone --quiet --no-checkout https://github.com/jtprogru/mishka-ds.git "$$tmp/ds"; \
+	git -C "$$tmp/ds" checkout --quiet --detach "$$sha"; \
+	(cd "$$tmp/ds" && npm ci && npm run build); \
+	MISHKA_DS="$$tmp/ds" $(NPM) run ds:sync; \
+	changes=$$(git status --porcelain -- vendor/mishka-ds public/brand components/brandAssets.ts); \
+	test -z "$$changes" || { echo "$$changes"; exit 1; }
+
+browser: build chromium ## Проверить собранные слайды в Chromium
+	$(NPM) run test:browser
 
 check: lint contrast ## Быстрые проверки перед коммитом: lint + contrast
 
-ci: brand-check lint contrast build export ## Всё, что гоняет CI, в том же порядке
+ci: brand-check ds-check lint contrast browser export ## Всё, что гоняет CI, в том же порядке
 
 clean: ## Удалить сборку и экспорты
 	rm -rf dist example-export.pdf example-export example-export-dark

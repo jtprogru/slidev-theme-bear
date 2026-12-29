@@ -17,9 +17,9 @@ mascot: true
 Тёплая инженерная тема для Slidev
 
 <div class="pt-12">
-  <span @click="$slidev.nav.next" class="px-2 p-1 rounded cursor-pointer" hover="bg-accent-400 bg-opacity-10">
+  <button type="button" @click.stop="$slidev.nav.next()" @keydown.stop class="px-2 p-1 rounded cursor-pointer" hover="bg-elev">
     Пробел — дальше <carbon:arrow-right class="inline"/>
-  </span>
+  </button>
 </div>
 
 ---
@@ -51,11 +51,11 @@ mascot: true
 
 - 🧊 **Холодная база** — catppuccin Latte на свету, Macchiato в темноте
 - 🔷 **Один акцент** — Sapphire `#209fb5`, разложен в шкалу под роли
-- 🔡 **PT Sans + JetBrains Mono** — self-hosted, кириллица, офлайн
+- 🔡 **IBM Plex Sans + Iosevka** — self-hosted, кириллица, офлайн
 - 🎨 **catppuccin** — код и UI на одних тонах
 - ♿ **Доступность** — контрасты ≥ AA
 
-> Здоровая доза mono уже есть: блоки кода, inline-код, `kbd`. Прозу — humanist sans.
+> Здоровая доза mono уже есть: блоки кода, inline-код, `kbd`. Прозу — IBM Plex Sans.
 
 ---
 layout: two-cols
@@ -158,7 +158,7 @@ Full-bleed с затемнением (`dim: true`) для читаемости �
 
 ## Заголовок второго уровня
 
-Абзац тела на PT Sans. Ссылка ведёт на [sli.dev](https://sli.dev) — контраст ≥ AA в обеих темах.
+Абзац на IBM Plex Sans. Ссылка ведёт на [sli.dev](https://sli.dev) — контраст ≥ AA в обеих темах.
 
 | Клавиша | Действие |
 | --- | --- |

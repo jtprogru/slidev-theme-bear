@@ -7,6 +7,7 @@ export default antfu({
   typescript: true,
   ignores: [
     'dist',
+    'vendor/mishka-ds',
     '**/*.md', // презентация example.md — не линтуем как код
     'components/brandAssets.ts', // генерится scripts/sync-brand.mjs
   ],

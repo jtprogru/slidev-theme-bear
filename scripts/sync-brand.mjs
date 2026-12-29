@@ -4,13 +4,12 @@
 // public/brand/ и components/brandAssets.ts не лезем: скрипт их перезапишет.
 //
 // Запускается сам в `prepare`, то есть на каждом `npm install` / `npm ci` и
-// перед `npm publish`. Обновить айдентику = `npm update @jtprogru/mishka-ds`.
-// Разошедшиеся файлы ловит CI: после установки `git diff --exit-code`.
+// перед `npm publish`. Полное обновление вместе со стилями — `npm run ds:sync`.
 //
 // Локальный чекаут дизайн-системы вместо node_modules:
 //   MISHKA_DS=../mishka-ds npm run brand:sync
 
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
@@ -90,22 +89,6 @@ function tintMascot(svg, { ink, paper }) {
   return out
 }
 
-function findSource() {
-  const candidates = [
-    process.env.MISHKA_DS && resolve(process.env.MISHKA_DS, 'brand'),
-    join(root, 'node_modules/@jtprogru/mishka-ds/brand'),
-  ].filter(Boolean)
-
-  for (const dir of candidates) {
-    try {
-      readdirSync(dir)
-      return dir
-    }
-    catch {}
-  }
-  return null
-}
-
 function sourceVersion(brandDir) {
   try {
     const pkg = JSON.parse(readFileSync(resolve(brandDir, '../package.json'), 'utf8'))
@@ -116,10 +99,11 @@ function sourceVersion(brandDir) {
   }
 }
 
-const src = findSource()
-if (!src) {
-  // Не валим установку: без дизайн-системы тема всё равно собирается, просто
-  // без медведя. Сообщение важнее падения — это девзависимость, не рантайм.
+const src = resolve(process.env.MISHKA_DS ?? join(root, 'node_modules/@jtprogru/mishka-ds'), 'brand')
+if (!existsSync(src)) {
+  if (process.env.MISHKA_DS != null || process.argv.includes('--check-source'))
+    throw new Error(`[brand] Не найден каталог ${src}`)
+  // У потребителя без devDependencies уже есть закоммиченные файлы.
   console.warn(
     '[brand] @jtprogru/mishka-ds не найден — айдентика не обновлена.\n'
     + '        npm install, либо MISHKA_DS=../mishka-ds npm run brand:sync',
@@ -130,9 +114,6 @@ if (!src) {
 const version = sourceVersion(src)
 const outDir = join(root, 'public/brand')
 
-rmSync(outDir, { recursive: true, force: true })
-mkdirSync(outDir, { recursive: true })
-
 const raw = new Map()
 const repairedFiles = []
 for (const name of COPY) {
@@ -140,7 +121,6 @@ for (const name of COPY) {
   if (repaired)
     repairedFiles.push(name)
   raw.set(name, out)
-  writeFileSync(join(outDir, name), out)
 }
 
 const ident = name => name.replace(/\.svg$/, '').replace(/-(\w)/g, (_, c) => c.toUpperCase())
@@ -154,6 +134,10 @@ ${INLINE.map(name => `
 export const ${ident(name)}Svg = ${JSON.stringify(inline(name))}
 `).join('')}`
 
+rmSync(outDir, { recursive: true, force: true })
+mkdirSync(outDir, { recursive: true })
+for (const [name, svg] of raw)
+  writeFileSync(join(outDir, name), svg)
 writeFileSync(join(root, 'components/brandAssets.ts'), module)
 
 writeFileSync(

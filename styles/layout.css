@@ -1,11 +1,7 @@
-/*
- * Типографика и ритм темы «Мишка на сервере» (BRANDING §3).
- * Технический скелет + тёплая подача: много воздуха, щедрые межблочные отступы,
- * воздух перед заголовком > воздуха после (заголовок «принадлежит» тексту под ним).
- */
-
 .slidev-layout {
-  @apply px-16 py-12 text-[1.05rem] leading-relaxed;
+  padding: var(--slide-pad-block) var(--slide-pad-inline);
+  font-size: 1.05rem;
+  line-height: var(--lh-base);
   color: var(--fg);
   background: var(--bg);
 
@@ -13,179 +9,179 @@
     @apply select-none;
   }
 
-  pre, code {
-    @apply select-text;
+  h1, h2, h4, b, strong {
+    font-weight: var(--fw-bold);
   }
-
-  /* ── Заголовки ────────────────────────────────────────────────────── */
   h1 {
-    @apply text-4xl mb-4 font-bold -ml-[0.03em] tracking-tight;
-    color: var(--fg);
+    margin-bottom: var(--gap-md);
+    font-size: var(--fs-3xl);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.02em;
   }
   h1 + h2 {
     @apply -mt-3;
   }
-
   h2 {
-    @apply text-2xl font-bold;
-    color: var(--fg);
+    margin-bottom: var(--gap-sm);
+    font-size: var(--fs-xl);
+    line-height: var(--lh-snug);
   }
-
   h3 {
-    @apply text-sm pt-2 uppercase tracking-widest font-medium -ml-[0.03em];
+    @apply uppercase tracking-widest;
+    padding-top: var(--gap-sm);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     color: var(--fg-muted);
   }
   h3.opacity-100 {
-    color: var(--accent-600);
+    color: var(--accent);
   }
-
   h4 {
-    @apply text-base font-bold;
-    color: var(--fg);
+    font-size: var(--fs-base);
   }
 
-  /* ── Абзацы и списки ──────────────────────────────────────────────── */
   p {
-    @apply my-4 leading-relaxed;
+    margin-block: var(--gap-md);
+    line-height: var(--lh-base);
   }
-
   h1 + p {
-    @apply -mt-2 mb-4;
+    margin-top: calc(-1 * var(--gap-sm));
     color: var(--fg-muted);
   }
-
-  /* воздух перед заголовком больше, чем после (BRANDING §3) */
-  p + h2, ul + h2, ol + h2, table + h2, pre + h2 {
-    @apply mt-10;
+  /* Перед подзаголовком больше воздуха, чем после. */
+  :is(p, ul, ol, table, pre) + h2 {
+    margin-top: var(--gap-xl);
   }
-
+  ul, ol {
+    margin-bottom: var(--gap-md);
+  }
   ul {
     list-style: disc;
-    @apply mb-4;
   }
-  ol {
-    list-style: decimal;
-    @apply mb-4;
-  }
-
   li {
-    @apply ml-[1.1em] pl-[0.2em] leading-loose;
+    line-height: var(--lh-loose);
   }
   li::marker {
     color: var(--accent-400);
   }
 
-  /* ── Цитата ───────────────────────────────────────────────────────── */
-  blockquote {
-    @apply text-sm px-3 py-2 rounded;
+  blockquote, .bear-quote {
     background: var(--bg-elev);
-    border-left: 3px solid var(--accent-400);
+    color: var(--fg);
+    border: 0;
+    border-radius: var(--radius-md);
+  }
+  blockquote {
+    padding: var(--gap-sm) var(--gap-md);
+    font-size: var(--fs-sm);
   }
   blockquote > * {
-    @apply my-0;
+    margin: 0;
+    line-height: var(--lh-snug);
   }
 
-  /* ── Таблицы ──────────────────────────────────────────────────────── */
   table {
-    @apply w-full;
+    line-height: var(--lh-snug);
   }
   tr {
     border-bottom: 1px solid var(--border);
   }
   th {
-    @apply text-left font-normal;
+    @apply text-left;
     color: var(--fg-muted);
   }
   td, th {
     @apply p-2 py-3;
   }
-
-  /* ── Ссылки: контраст ≥ AA в обеих темах (BRANDING §2/§8) ──────────── */
   a {
-    color: var(--accent-700);
-    @apply border-current border-b border-dashed;
-    transition: border-color .15s ease;
+    color: var(--accent);
+    transition: border-color var(--transition);
   }
   a:hover {
-    @apply border-solid;
+    color: var(--accent-hover);
+    border-bottom-style: solid;
   }
-
-  b, strong {
-    @apply font-bold;
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
   }
-
   kbd {
-    @apply rounded py-0.5 px-1 text-sm font-mono;
+    @apply py-0.5 px-1 text-sm font-mono;
     background: var(--bg-elev);
     border: 1px solid var(--border);
     border-bottom-width: 2px;
+    border-radius: var(--radius-sm);
   }
 }
-
-html.dark .slidev-layout a {
-  color: var(--accent-300);
-}
-
-/* ────────────────────────────────────────────────────────────────────────
- * Крупноформатные лейауты (обложка, разделы, факты) — тёплая подача.
- * ──────────────────────────────────────────────────────────────────────── */
 
 .slidev-layout.cover,
 .slidev-layout.intro,
 .slidev-layout.intro-image {
   @apply h-full grid;
 
-  h1 {
-    @apply text-6xl font-bold leading-tight;
-  }
   h1 + p {
-    @apply font-bold -mt-3 text-2xl;
-    color: var(--fg-muted);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
   }
+}
+
+.slidev-layout.cover h1,
+.slidev-layout.intro h1,
+.slidev-layout.intro-image h1,
+.slidev-layout.section h1,
+.slidev-layout.statement h1 {
+  font-size: var(--fs-display-sm);
 }
 
 .slidev-layout.fact,
 .slidev-layout.big-metric {
-  @apply text-center;
+  text-align: center;
   h1 {
-    @apply text-8xl font-bold;
+    margin-bottom: var(--gap-sm);
+    font-size: var(--fs-display-lg);
     color: var(--accent-600);
   }
   h1 + p {
-    @apply font-bold text-2xl;
-    color: var(--fg-muted);
+    margin: 0;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
   }
 }
 
 .slidev-layout.statement {
-  @apply text-center;
-  h1 {
-    @apply text-6xl font-bold leading-tight;
-  }
+  text-align: center;
 }
 
-.slidev-layout.quote {
-  h1 + p {
-    @apply mt-6 ml-6;
-  }
+.slidev-layout .bear-quote {
+  padding: var(--gap-lg) var(--gap-xl);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+
   blockquote {
-    @apply text-2xl leading-snug px-6 py-4;
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+  p {
+    line-height: inherit;
+  }
+  blockquote + p, h1 + p {
+    margin: var(--gap-md) 0 0;
+    font-size: var(--fs-md);
+    color: var(--fg-muted);
   }
 }
 
-.slidev-layout.section {
-  h1 {
-    @apply text-6xl font-bold leading-tight;
-  }
-  h1::after {
-    content: "";
-    @apply block w-16 h-1 mt-5 rounded-full;
-    background: var(--accent-400);
-  }
+.slidev-layout.section h1::after {
+  content: "";
+  display: block;
+  width: var(--gap-2xl);
+  height: var(--gap-xs);
+  margin-top: var(--gap-md);
+  border-radius: var(--radius-pill);
+  background: var(--accent-400);
 }
 
-.slidev-layout.outro {
-  h1 {
-    @apply text-5xl font-bold leading-tight;
-  }
+.slidev-layout.outro h1 {
+  font-size: var(--fs-4xl);
 }

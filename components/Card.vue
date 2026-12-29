@@ -45,8 +45,8 @@ const isLink = props.to !== undefined
 <style scoped>
 .bear-card {
   display: block;
-  padding: 1rem 1.25rem;
-  border-radius: 10px;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--bg-elev);
   color: var(--fg);
@@ -70,7 +70,7 @@ const isLink = props.to !== undefined
 .bear-card__title {
   margin-bottom: 0.4rem;
   font-size: 1.15em;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   line-height: 1.3;
 }
 
@@ -81,13 +81,10 @@ const isLink = props.to !== undefined
 }
 
 .bear-card--accent .bear-card__kicker,
-.bear-card--accent .bear-card__title {
-  color: var(--accent-700);
-}
-
-html.dark .bear-card--accent .bear-card__kicker,
-html.dark .bear-card--accent .bear-card__title {
-  color: var(--accent-300);
+.bear-card--accent .bear-card__title,
+.bear-card--accent :deep(a),
+.bear-card--danger :deep(a) {
+  color: var(--accent-hover);
 }
 
 .bear-card--danger .bear-card__kicker,
@@ -113,7 +110,7 @@ html.dark .bear-card--accent .bear-card__title {
 }
 
 .bear-card__body :deep(li) {
-  line-height: 1.8;
+  line-height: var(--lh-loose);
 }
 
 /* Карточка-ссылка: тема красит все <a> в цвет ссылки с пунктиром снизу,
@@ -122,10 +119,10 @@ html.dark .bear-card--accent .bear-card__title {
   color: var(--fg);
   border-style: solid;
   border-width: 1px;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--transition);
 }
 
 .bear-card.bear-card--link:hover {
-  border-color: var(--accent-400);
+  border-color: var(--accent);
 }
 </style>

@@ -1,0 +1,30 @@
+{
+  "light": {
+    "code-bg": "#e6e9ef",
+    "code-fg": "#4c4f69",
+    "syn-keyword": "#8738ee",
+    "syn-string": "#0e7a00",
+    "syn-number": "#c72d00",
+    "syn-constant": "#c72d00",
+    "syn-comment": "#656879",
+    "syn-function": "#155dec",
+    "syn-type": "#a15500",
+    "syn-variable": "#4c4f69",
+    "syn-operator": "#006eab",
+    "syn-meta": "#00757c"
+  },
+  "dark": {
+    "code-bg": "#1e2030",
+    "code-fg": "#cad3f5",
+    "syn-keyword": "#c6a0f6",
+    "syn-string": "#a6da95",
+    "syn-number": "#f5a97f",
+    "syn-constant": "#f5a97f",
+    "syn-comment": "#8087a2",
+    "syn-function": "#8aadf4",
+    "syn-type": "#eed49f",
+    "syn-variable": "#cad3f5",
+    "syn-operator": "#91d7e3",
+    "syn-meta": "#8bd5ca"
+  }
+}

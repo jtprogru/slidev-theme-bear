@@ -18,6 +18,6 @@ const style = computed(() => handleBackground(props.image))
     <div class="slidev-layout default image-right" :class="props.class">
       <slot />
     </div>
-    <div class="my-14 mr-14" :style="style" />
+    <div class="my-[var(--slide-pad-block)] mr-[var(--slide-pad-inline)]" :style="style" />
   </div>
 </template>

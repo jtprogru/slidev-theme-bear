@@ -7,13 +7,18 @@
 </script>
 
 <template>
-  <div class="bear-kicker font-mono text-xs font-bold tracking-wider mb-2">
+  <div class="bear-kicker font-mono font-bold">
     <slot />
   </div>
 </template>
 
 <style scoped>
 .bear-kicker {
+  margin-bottom: var(--gap-sm);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--fg-muted);
 }
 </style>

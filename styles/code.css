@@ -1,41 +1,83 @@
-/*
- * Оформление кода темы «Мишка на сервере» (BRANDING §4, версия 0.2).
- * Подсветку синтаксиса даёт catppuccin через setup/shiki.ts — здесь только
- * «оправа»: подложка, скругления, отступы, inline-код, kbd, copy-кнопка.
- * Акцент Sapphire уместен на hover copy-кнопки и рамке, но НЕ заливает код целиком.
- */
-
 .slidev-layout {
-  /* ── Блоки кода ─────────────────────────────────────────────────────── */
-  pre.slidev-code,
+  --slidev-code-background: var(--code-bg);
+  --slidev-code-foreground: var(--code-fg);
+  --slidev-code-font-family: var(--font-mono);
+  --slidev-code-font-size: var(--fs-base);
+  --slidev-code-line-height: 1.5;
+  --slidev-code-padding: var(--gap-sm);
+  --slidev-code-radius: var(--radius-md);
+  --slidev-code-tab-text-color: var(--syn-comment);
+  --slidev-code-tab-active-text-color: var(--code-fg);
+
   .slidev-code {
-    @apply rounded-lg px-4 py-3 text-[0.85em] leading-relaxed;
     border: 1px solid var(--border);
   }
 
-  /* ── Inline-код ─────────────────────────────────────────────────────── */
+  .slidev-code span {
+    font-style: var(--shiki-light-font-style, inherit);
+    font-weight: var(--shiki-light-font-weight, inherit);
+    text-decoration: var(--shiki-light-text-decoration, none);
+  }
+
   :not(pre) > code {
-    @apply rounded px-1.5 py-0.5 text-[0.85em] font-mono;
-    background: var(--bg-elev);
+    @apply px-1.5 py-0.5 text-[0.85em];
+    font-family: var(--font-mono);
+    font-weight: 400;
+    background: var(--code-inline-bg);
     border: 1px solid var(--border);
-    color: var(--accent-700);
+    border-radius: var(--radius-sm);
+    color: var(--fg);
+  }
+
+  .slidev-code-line-numbers .slidev-code code .line::before {
+    width: 3ch;
+    margin-right: var(--gap-sm);
+    color: var(--code-fg);
+  }
+
+  .slidev-code .slidev-code-dishonored {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .slidev-code .slidev-code-highlighted {
+    background: var(--code-highlight-bg);
+  }
+
+  .slidev-code .line.slidev-code-highlighted {
+    margin-inline-start: -3px;
+    border-inline-start: 3px solid var(--code-fg);
+  }
+
+  .slidev-code-wrapper:hover .slidev-code-copy,
+  .slidev-code-wrapper .slidev-code-copy:focus-visible {
+    opacity: 1;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    outline-color: var(--code-fg);
+    outline-offset: -2px;
   }
 }
 
-html.dark .slidev-layout :not(pre) > code {
-  color: var(--accent-300);
+html.dark .slidev-layout .slidev-code span {
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+  text-decoration: var(--shiki-dark-text-decoration, none);
 }
 
-/* ── Код-центричный лейаут: крупнее блоки, больше воздуха ──────────────── */
 .slidev-layout.code {
-  pre.slidev-code,
-  .slidev-code {
-    @apply text-[1.05em] leading-relaxed px-6 py-5;
-  }
+  --slidev-code-font-size: var(--fs-md);
+  --slidev-code-padding: var(--gap-md);
 }
 
-/* ── Copy-кнопка: акцент Sapphire только на hover ─────────────────────── */
-.slidev-code-wrapper:hover .slidev-code-copy,
-.slidev-code-wrapper .slidev-code-copy:hover {
-  color: var(--accent-400);
+/* В обеих схемах DS фон блока становится чёрным, а inline-код остаётся на фоне текста. */
+@media (prefers-contrast: more) {
+  .slidev-layout {
+    --slidev-code-tab-text-color: var(--code-fg);
+  }
+
+  .slidev-layout .shiki.slidev-code,
+  .slidev-layout .shiki.slidev-code span {
+    color: var(--code-fg);
+  }
 }

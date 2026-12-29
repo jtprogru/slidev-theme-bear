@@ -10,8 +10,8 @@ const props = defineProps({
 </script>
 
 <template>
-  <div class="slidev-layout questions statement center h-full grid place-content-center relative">
-    <div class="my-auto text-center">
+  <div class="slidev-layout questions statement center h-full grid grid-cols-1 gap-x-[var(--gap-md)] relative">
+    <div class="my-auto break-anywhere justify-self-center text-center">
       <slot>
         <h1>Вопросы?</h1>
       </slot>
@@ -20,7 +20,7 @@ const props = defineProps({
       v-if="props.mascot"
       v-bind="typeof props.mascot === 'string' ? { src: props.mascot } : {}"
       :size="180"
-      class="absolute bottom-10 right-12 pointer-events-none"
+      class="col-start-2 self-end pointer-events-none"
     />
   </div>
 </template>

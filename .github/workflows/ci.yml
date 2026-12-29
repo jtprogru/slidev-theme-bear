@@ -70,7 +70,11 @@ jobs:
       # @jtprogru/mishka-ds. Если после этого дерево грязное — закоммиченная
       # айдентика отстала от дизайн-системы. Чинится `npm run brand:sync`.
       - name: Brand assets in sync with mishka-ds
-        run: git diff --exit-code -- public/brand components/brandAssets.ts
+        run: make brand-check
+
+      - name: Rebuild pinned mishka-ds and check snapshot
+        if: matrix.node-version == 24
+        run: make ds-check
 
       - name: Lint
         run: npm run lint
@@ -85,6 +89,17 @@ jobs:
       # что все layouts реально рендерятся, а не только собирается Vite-бандл
       - name: Install Chromium for export
         run: npx playwright install --with-deps chromium
+
+      - name: Browser contrast and geometry
+        if: matrix.node-version == 24
+        run: npm run test:browser
+
+      - uses: actions/upload-artifact@v4
+        if: failure() && matrix.node-version == 24
+        with:
+          name: browser-failure
+          path: dist/browser-failure.png
+          if-no-files-found: ignore
 
       - name: Export example.md (render smoke)
         run: npm run export

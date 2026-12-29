@@ -18,14 +18,12 @@ const props = withDefaults(defineProps<{
   type: 'note',
 })
 
-// color — тон полоски и подложки (catppuccin), text — цвет заголовка/иконки,
-// затемнённый до контраста ≥ AA на светлой теме (BRANDING §8, см. vars.css).
 const meta = {
-  note: { icon: IconNote, label: 'Note', color: 'var(--c-note)', text: 'var(--c-note-text)' },
-  tip: { icon: IconTip, label: 'Tip', color: 'var(--c-tip)', text: 'var(--c-tip-text)' },
-  important: { icon: IconImportant, label: 'Important', color: 'var(--c-important)', text: 'var(--c-important-text)' },
-  warn: { icon: IconWarn, label: 'Warning', color: 'var(--c-warn)', text: 'var(--c-warn-text)' },
-  danger: { icon: IconDanger, label: 'Danger', color: 'var(--c-danger)', text: 'var(--c-danger-text)' },
+  note: { icon: IconNote, label: 'Note', color: 'var(--c-note)' },
+  tip: { icon: IconTip, label: 'Tip', color: 'var(--c-tip)' },
+  important: { icon: IconImportant, label: 'Important', color: 'var(--c-important)' },
+  warn: { icon: IconWarn, label: 'Warning', color: 'var(--c-warn)' },
+  danger: { icon: IconDanger, label: 'Danger', color: 'var(--c-danger)' },
 } as const
 
 const current = computed(() => meta[props.type] ?? meta.note)
@@ -33,28 +31,57 @@ const heading = computed(() => props.title ?? current.value.label)
 </script>
 
 <template>
-  <div
-    class="bear-callout my-4 rounded-r-lg pl-4 pr-4 py-3"
-    :style="{
-      borderLeft: `4px solid ${current.color}`,
-      background: `color-mix(in srgb, ${current.color} 8%, var(--bg-elev))`,
-    }"
-  >
-    <div class="flex items-center gap-2 mb-1 font-bold" :style="{ color: current.text }">
-      <component :is="current.icon" class="text-[1.15em]" />
+  <div class="bear-callout" :style="{ '--type-color': current.color }">
+    <div class="flex items-center gap-2 mb-1 font-bold">
+      <component :is="current.icon" class="shrink-0 text-[1.15em]" style="color: var(--type-color)" aria-hidden="true" />
       <span>{{ heading }}</span>
     </div>
-    <div class="bear-callout-body text-[0.95em]" :style="{ color: 'var(--fg)' }">
+    <div class="bear-callout-body text-[0.95em]">
       <slot />
     </div>
   </div>
 </template>
 
 <style scoped>
+.bear-callout {
+  margin-block: var(--gap-md);
+  padding: var(--gap-md);
+  background: color-mix(in srgb, var(--type-color) var(--callout-tint), var(--bg-elev));
+  border: 1px solid color-mix(in srgb, var(--type-color) 28%, transparent);
+  border-radius: var(--radius-md);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.bear-callout-body :deep(> p) {
+  margin-block: 0;
+}
+
 .bear-callout-body :deep(> :first-child) {
   margin-top: 0;
 }
+
 .bear-callout-body :deep(> :last-child) {
   margin-bottom: 0;
+}
+
+.bear-callout-body :deep(> :not(:first-child)) {
+  margin-top: var(--gap-sm);
+}
+
+.bear-callout-body :deep(a) {
+  color: var(--callout-link);
+  border: 0;
+  text-decoration: underline 1px;
+  text-underline-offset: 2px;
+}
+
+.bear-callout-body :deep(a:hover) {
+  text-decoration-thickness: 2px;
+}
+
+.bear-callout-body :deep(code:not(pre code)) {
+  color: var(--fg);
+  background: var(--code-inline-bg);
 }
 </style>

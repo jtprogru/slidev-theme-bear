@@ -1,7 +1,7 @@
 <template>
   <div class="slidev-layout h-full grid quote">
-    <div class="my-auto">
+    <figure class="bear-quote my-auto mx-0">
       <slot />
-    </div>
+    </figure>
   </div>
 </template>

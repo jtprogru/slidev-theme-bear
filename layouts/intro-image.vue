@@ -12,6 +12,8 @@ const style = computed(() => handleBackground(props.image))
 
 <template>
   <div class="slidev-layout w-full h-full intro-image" :style="style">
-    <slot />
+    <div class="my-auto">
+      <slot />
+    </div>
   </div>
 </template>

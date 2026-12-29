@@ -4,7 +4,7 @@
 [![Slidev](https://img.shields.io/badge/Slidev-%E2%89%A552-209fb5)](https://sli.dev)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-209fb5)](LICENSE)
 
-Тема **«Мишка на сервере»** для [Slidev](https://github.com/slidevjs/slidev): технический скелет + тёплая подача. Холодная приглушённая палитра catppuccin (Latte/Macchiato), один акцент Sapphire, catppuccin-подсветка кода, PT Sans + JetBrains Mono (self-hosted, кириллица), доступность ≥ AA. Теплота бренда живёт в маскоте и голосе, а не в цвете. Перенос [дизайн-кода блога jtprog.ru](https://jtprog.ru) в формат слайдов.
+Тема **«Мишка на сервере»** для [Slidev](https://github.com/slidevjs/slidev): технический скелет + тёплая подача. Холодная приглушённая палитра catppuccin (Latte/Macchiato), один акцент Sapphire, подсветка Shiki, IBM Plex Sans + Iosevka (локальные шрифты с кириллицей). Теплота бренда живёт в маскоте и голосе, а не в цвете. Перенос [дизайн-кода блога jtprog.ru](https://jtprog.ru) в формат слайдов.
 
 | Светлая тема | Тёмная тема |
 | --- | --- |
@@ -36,6 +36,8 @@ theme: bear
 ```
 
 Slidev разворачивает `bear` в имя пакета `slidev-theme-bear` и находит его в `node_modules` — предложения «установить тему», как для npm-тем, не будет, потому что зависимость уже стоит. Подробнее — [как использовать тему](https://sli.dev/themes/use).
+
+Клон дизайн-системы и React докладу не нужны. При обновлении старого доклада проверь переносы: IBM Plex Sans шире PT Sans, а встроенный маскот и логотип теперь занимают отдельную колонку. Код стал крупнее, у цитат и врезок больше нет полосы слева.
 
 Если правишь саму тему, а не пользуешься ей, дек в репозитории уже настроен: в `example.md` стоит `theme: ./`.
 
@@ -104,33 +106,33 @@ flow:
 
 ## Цвет
 
-Один холодный акцент Sapphire на приглушённой базе catppuccin (Latte на свету, Macchiato в темноте). Токены объявлены в `styles/vars.css` (свет/тьма), проброшены в UnoCSS через `uno.config.ts` (`bg-elev`, `text-ink`, `text-muted`, `border-hair`, `text-accent-700`, `text-link` …).
+Один холодный акцент Sapphire на приглушённой базе catppuccin (Latte на свету, Macchiato в темноте). Токены и пресет UnoCSS берутся из `vendor/mishka-ds`. В `styles/vars.css` остаются адаптер Slidev, тона маскота и локальный `--chart-neutral`. Работают `bg-paper`, `bg-elev`, `bg-sunken`, `text-ink`, `text-muted`, `text-subtle`, `border-hair`, `text-link`, `bg-chart-1`…`bg-chart-8` и `text-display-sm/md/lg`. Существующие размеры `text-xl`, `text-4xl` и других классов UnoCSS не переопределяются.
 
 | Токен | Роль |
 | --- | --- |
-| `--accent-300/400/600/700` | Акцентная шкала Sapphire: `400` — декор, `700`/`300` — текст ссылок (AA) |
-| `--bg` / `--bg-elev` | Фон страницы (crust) / карточки и код (base) |
+| `--accent-300/400/600/700` | Акцентная шкала Sapphire: `400` — декор, `600` — крупные метрики. Для ссылок — `--accent` и `--accent-hover`, для фокуса — `--focus-ring` |
+| `--bg` / `--bg-elev` | Фон страницы (base) / карточки и код (mantle) |
 | `--fg` / `--fg-muted` | Текст / мета |
 | `--border` | Разделители |
 | `--c-note/tip/important/warn/danger` | Семантика callouts (Lavender/Green/Mauve/Peach/Red) |
 | `--chart-neutral` | «Тихий» столбец `BarChart` (≥ 3:1 к фону и карточке) |
 | `--mascot-ink` / `--mascot-paper` | Тона маскота: по умолчанию `--c-warn-text` и `--bg` |
 
-Переопределить акцент можно через `themeConfig` в headmatter: `themeConfig: { primary: '#209fb5' }`. Монохромный маскот под цвет знака — `:root { --mascot-ink: var(--fg-muted); }` в стилях колоды.
+`themeConfig: { primary: '#673ab7' }` в headmatter меняет `--slidev-theme-primary` у элементов Slidev, но не перекрашивает все роли DS. Монохромный маскот под цвет знака — `:root { --mascot-ink: var(--fg-muted); }` в стилях колоды.
 
-Контраст проверяется скриптом `npm run contrast` и падает в CI, если пара опустилась ниже WCAG AA: 4.5:1 для текста, 3:1 для графики (столбцы, маскот).
+`npm run contrast` проверяет пары токенов: 4,5:1 для обычного текста, 3:1 для крупных метрик и графики. `npm run test:browser` проверяет результат каскада в обеих схемах, в том числе с `prefers-contrast: more`. Контраст текста на своих фото нужно проверить отдельно.
 
 ## Шрифты
 
-Self-hosted (офлайн-показ, OFL, кириллица): **PT Sans** (тело) + **JetBrains Mono** (код) через `@fontsource/*`, `provider: none` — Slidev не ходит в Google Fonts.
+**IBM Plex Sans** для текста и **Iosevka** для кода и технических подписей. Оба шрифта поставляются в `vendor/mishka-ds/fonts/` с лицензиями OFL 1.1: кириллица и латиница, 400 и 700, прямой и курсив. `provider: none` отключает Google Fonts.
 
 ## Код
 
-Подсветка — **catppuccin** (`catppuccin-latte` / `catppuccin-macchiato`) через `setup/shiki.ts`. Построена ровно на тех же тонах, что и UI: блок кода и интерфейс — одна система, а не два соседа.
+`setup/shiki.ts` сохраняет начертания Catppuccin и сопоставляет области TextMate с ролями `syn-*` из `vendor/mishka-ds/syntax.json`. В режиме повышенного контраста код белый на чёрном. Блоки набраны в 16 px, в `layout: code` — 18 px.
 
 ## Айдентика
 
-Знак, логотип, маскот и фавиконы не лежат в теме своей копией — они приезжают из дизайн-системы [`@jtprogru/mishka-ds`](https://github.com/jtprogru/mishka-ds), где собираются из одного артворка `brand/mishka-mark-source.svg`. Копия расходится с источником, ссылка — нет: янтарный медведь из палитры 0.1 уже пережил переезд темы на холодную, потому что жил здесь отдельным файлом.
+Источник знака, логотипа, маскота и фавиконов — `brand/mishka-mark-source.svg` в [`@jtprogru/mishka-ds`](https://github.com/jtprogru/mishka-ds). Тема хранит только автоматически сгенерированные копии.
 
 Синхронизацию делает `scripts/sync-brand.mjs`. Он висит на `prepare`, то есть отрабатывает сам на каждом `npm install` / `npm ci`:
 
@@ -143,13 +145,23 @@ Self-hosted (офлайн-показ, OFL, кириллица): **PT Sans** (т�
 
 | Команда | Что делает |
 | --- | --- |
-| `npm update @jtprogru/mishka-ds` | подтянуть новую версию айдентики (следом `prepare` перекладывает файлы) |
-| `npm run brand:sync` | пересинхронизировать вручную |
+| `npm run brand:sync` | обновить только SVG и инлайн-модуль из установленной dev-зависимости |
 | `MISHKA_DS=../mishka-ds npm run brand:sync` | взять из локального чекаута дизайн-системы, а не из `node_modules` |
+| `MISHKA_DS=../mishka-ds npm run ds:sync` | обновить весь снимок и айдентику из чистого собранного чекаута |
 
-Результат коммитится в репозиторий: так тема собирается офлайн. CI после `npm ci` делает `git diff --exit-code` по `public/brand` и `components/brandAssets.ts` — если закоммиченное отстало от дизайн-системы, сборка красная.
+### Обновление дизайн-системы
 
-Словесный знак в `logo.svg` набран IBM Plex Sans, а тема хостит PT Sans и JetBrains Mono. В слайдах логотип отрисуется системным гротеском — если это важно, добавь `@fontsource/ibm-plex-sans` в свой дек.
+Git-зависимость не содержит `dist/`. Поэтому `prepare` не строит DS, а тема поставляет нужные CSS, пресет, палитру Shiki и шрифты в `vendor/mishka-ds/`. Не правь эти файлы вручную. Ревизия — полный SHA в `package.json`, `package-lock.json` и [`VERSION`](vendor/mishka-ds/VERSION), а не версия npm-пакета.
+
+```bash
+# В ../mishka-ds должен быть чистый checkout нужной ревизии.
+sha=$(git -C ../mishka-ds rev-parse HEAD)
+npm install -D "github:jtprogru/mishka-ds#$sha"
+(cd ../mishka-ds && npm ci && npm run build) && MISHKA_DS=../mishka-ds npm run ds:sync
+npm pack --dry-run
+```
+
+Коммить манифест, lock, `vendor/mishka-ds/`, `public/brand/` и `components/brandAssets.ts` вместе. `make brand-check` быстро сверяет айдентику, `make ds-check` собирает DS из Git во временном каталоге и проверяет весь снимок, включая новые файлы.
 
 ### Свой бренд
 
@@ -170,8 +182,9 @@ Self-hosted (офлайн-показ, OFL, кириллица): **PT Sans** (т�
 | `npm run screenshot` | PNG по слайду |
 | `npm run lint` / `lint:fix` | eslint на `@antfu/eslint-config` |
 | `npm run contrast` | проверка контраста WCAG AA |
+| `make browser` | сборка и проверки Chromium на `example.md` и `scripts/browser.md` |
 
-CI гоняет всё это на Node 22, 24 и 26, плюс прогоняет `slidev export` через headless-chromium — так проверяется, что каждый лейаут реально рендерится, а не только собирается Vite-бандл.
+CI проверяет бренд, линтер, контраст, сборку и PDF-экспорт на Node 22, 24 и 26. На Node 24 дополнительно пересобирает снимок DS и запускает браузерные проверки.
 
 Для локальной работы те же команды обёрнуты в `Makefile`, список — `make help`. Цели сами ставят зависимости, когда `package.json` или лок новее `node_modules`, и сами докачивают chromium перед экспортом. Сверх npm-скриптов там есть `make ci` (все шаги CI одной командой, включая сверку айдентики с mishka-ds), `make check` (lint и контраст перед коммитом) и `make preview` (пересобрать картинки превью в `docs/preview`).
 
@@ -184,6 +197,6 @@ CI гоняет всё это на Node 22, 24 и 26, плюс прогоняе�
 - **код темы** — [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md): любое некоммерческое использование свободно, коммерческое требует отдельной письменной лицензии;
 - **бренд** (`public/brand/`, `components/brandAssets.ts`, названия) — все права защищены, форк заменяет на своё;
 - **документация** — CC BY-NC-SA 4.0;
-- **шрифты, темы подсветки, иконки** — приезжают зависимостями под своими лицензиями (OFL 1.1, Apache-2.0).
+- **шрифты, темы подсветки, иконки** — распространяются под своими лицензиями (OFL 1.1, Apache-2.0).
 
 Вопросы по лицензированию — jtprogru@gmail.com или [@jtprogru](https://t.me/jtprogru).

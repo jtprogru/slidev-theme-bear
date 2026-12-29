@@ -217,14 +217,6 @@ const summary = computed(() => columns.value.map((col, i) => {
 </template>
 
 <style scoped>
-.bear-flow {
-  --flow-accent: var(--accent-700);
-}
-
-html.dark .bear-flow {
-  --flow-accent: var(--accent-300);
-}
-
 .bear-flow__row {
   display: flex;
   align-items: center;
@@ -238,6 +230,7 @@ html.dark .bear-flow {
 
 .bear-flow__node {
   border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   background: var(--bg-elev);
   color: var(--fg);
 }
@@ -250,7 +243,6 @@ html.dark .bear-flow {
   gap: 0.75rem;
   height: 34px;
   padding: 0 0.9rem;
-  border-radius: 8px;
   font-size: 0.95em;
   white-space: nowrap;
 }
@@ -259,13 +251,12 @@ html.dark .bear-flow {
   min-width: 8rem;
   max-width: 16rem;
   padding: 1.1rem 1.25rem;
-  border-radius: 10px;
   text-align: center;
 }
 
 .bear-flow__title {
   font-size: 1.15em;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   line-height: 1.3;
 }
 
@@ -274,17 +265,14 @@ html.dark .bear-flow {
   color: var(--fg-muted);
 }
 
-.bear-flow__tag {
-  color: var(--flow-accent);
-}
-
 .bear-flow__node.is-accent {
   border-color: var(--accent-400);
   background: color-mix(in srgb, var(--accent-400) 7%, var(--bg-elev));
 }
 
+.bear-flow__tag,
 .bear-flow__node.is-accent .bear-flow__title {
-  color: var(--flow-accent);
+  color: var(--accent-hover);
 }
 
 .bear-flow__node.is-danger {
@@ -300,8 +288,7 @@ html.dark .bear-flow {
    как узел, а кликабельность выдаёт пунктирная акцентная рамка. */
 .bear-flow__node.is-link {
   color: var(--fg);
-  border: 1px dashed var(--accent-400);
-  transition: background 0.15s ease;
+  border: 1px dashed var(--accent);
 }
 
 .bear-flow__node.is-link:hover {
@@ -314,7 +301,7 @@ html.dark .bear-flow {
 }
 
 .bear-flow__edge.is-accent {
-  color: var(--flow-accent);
+  color: var(--accent);
 }
 
 .bear-flow__edge.is-muted {

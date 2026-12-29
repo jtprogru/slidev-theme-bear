@@ -13,14 +13,14 @@ const props = defineProps({
 </script>
 
 <template>
-  <div class="slidev-layout outro h-full grid relative">
-    <div class="my-auto w-full">
+  <div class="slidev-layout outro h-full grid grid-cols-1 gap-x-[var(--gap-md)] relative">
+    <div class="my-auto break-anywhere">
       <slot />
     </div>
     <BearLogo
       v-if="props.logo"
       :size="34"
-      class="absolute bottom-10 right-12 opacity-70 pointer-events-none"
+      class="col-start-2 self-end pointer-events-none"
       :style="{ color: 'var(--fg-muted)' }"
     />
   </div>

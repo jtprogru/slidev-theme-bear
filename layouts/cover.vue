@@ -10,15 +10,15 @@ const props = defineProps({
 </script>
 
 <template>
-  <div class="slidev-layout cover relative">
-    <div class="my-auto w-full">
+  <div class="slidev-layout cover grid-cols-1 gap-x-[var(--gap-md)] relative">
+    <div class="my-auto break-anywhere">
       <slot />
     </div>
     <Mascot
       v-if="props.mascot"
       v-bind="typeof props.mascot === 'string' ? { src: props.mascot } : {}"
       :size="200"
-      class="absolute bottom-10 right-12 pointer-events-none"
+      class="col-start-2 self-end pointer-events-none"
     />
   </div>
 </template>
