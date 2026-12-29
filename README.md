@@ -21,7 +21,7 @@
 
 ## Установка
 
-Тема не публикуется в npm — ставится из GitHub:
+Это личная тема для докладов. Она подключается напрямую из GitHub, без публикации в npm:
 
 ```bash
 npm i -D github:jtprogru/slidev-theme-bear
@@ -184,11 +184,9 @@ npm pack --dry-run
 | `npm run contrast` | проверка контраста WCAG AA |
 | `make browser` | сборка и проверки Chromium на `example.md` и `scripts/browser.md` |
 
-CI проверяет бренд, линтер, контраст, сборку и PDF-экспорт на Node 22, 24 и 26. На Node 24 дополнительно пересобирает снимок DS и запускает браузерные проверки.
+На push в `main` и в pull request GitHub Actions запускает `make ci` на Node `lts/*`, как в докладах. Эта команда сверяет бренд и снимок DS, запускает линтер и проверку контраста, собирает демо, проверяет слайды в Chromium и экспортирует PDF. Для пересборки DS нужен доступ к GitHub. При сбое браузерной проверки скриншот сохраняется в `dist/browser-failure.png`.
 
-Для локальной работы те же команды обёрнуты в `Makefile`, список — `make help`. Цели сами ставят зависимости, когда `package.json` или лок новее `node_modules`, и сами докачивают chromium перед экспортом. Сверх npm-скриптов там есть `make ci` (все шаги CI одной командой, включая сверку айдентики с mishka-ds), `make check` (lint и контраст перед коммитом) и `make preview` (пересобрать картинки превью в `docs/preview`).
-
-Коммиты — [Conventional Commits](https://www.conventionalcommits.org/), версии — semver. Тег релиза ставится тем же коммитом, что и бамп `version` в `package.json`, и должен быть достижим из `main`: CI проверяет оба условия.
+Для быстрой локальной проверки — `make check` (линтер и контраст), для обновления картинок в `docs/preview/` — `make preview`. Все команды — `make help`.
 
 ## Лицензия
 

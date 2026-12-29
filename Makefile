@@ -1,6 +1,4 @@
-# Makefile slidev-theme-bear. Тонкая обёртка над npm-скриптами: команды
-# одинаково называются здесь, в CI и в голове. npm-скрипты остаются на месте —
-# на них завязан CI, Makefile нужен тому, кто тему разрабатывает.
+# GitHub Actions и локальная проверка используют одну цель — make ci.
 
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
@@ -46,7 +44,7 @@ build: node_modules ## Сборка дека в dist/
 # Экспорт гоняет слайды через headless-chromium из playwright. Если браузер уже
 # стоит, install ничего не качает и отрабатывает за секунду.
 chromium: node_modules ## Поставить chromium для экспорта
-	$(NPX) playwright install chromium
+	$(NPX) playwright install $(if $(GITHUB_ACTIONS),--with-deps) chromium
 
 export: chromium ## PDF в example-export.pdf
 	$(NPM) run export
@@ -96,7 +94,7 @@ contrast: node_modules ## Проверка контраста WCAG AA
 brand-sync: node_modules ## Синхронизировать айдентику из mishka-ds: make brand-sync MISHKA_DS=../mishka-ds
 	$(NPM) run brand:sync -- --check-source
 
-# То же, что шаг CI после npm ci. Синхронизированные файлы остаются в дереве:
+# Синхронизированные файлы остаются в дереве:
 # если проверка упала, дифф и есть починка, его остаётся закоммитить.
 brand-check: brand-sync ## Закоммиченная айдентика совпадает с mishka-ds
 	@test -z "$$(git status --porcelain -- public/brand components/brandAssets.ts)" || { git status --short -- public/brand components/brandAssets.ts; exit 1; }
@@ -120,7 +118,7 @@ browser: build chromium ## Проверить собранные слайды в
 
 check: lint contrast ## Быстрые проверки перед коммитом: lint + contrast
 
-ci: brand-check ds-check lint contrast browser export ## Всё, что гоняет CI, в том же порядке
+ci: brand-check ds-check check browser export ## Сверка с DS, lint, контраст, сборка, Chromium и PDF
 
 clean: ## Удалить сборку и экспорты
 	rm -rf dist example-export.pdf example-export example-export-dark
