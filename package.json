@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^9.5.1",
-    "@jtprogru/mishka-ds": "github:jtprogru/mishka-ds#56951198e5df735fcba6c226176826f382967120",
+    "@jtprogru/mishka-ds": "github:jtprogru/mishka-ds#c595858a158722b11f3cc2c8131f6ba58cc68967",
     "@slidev/cli": "^53.0.0",
     "eslint": "^10.11.0",
     "playwright-chromium": "^1.63.0"
