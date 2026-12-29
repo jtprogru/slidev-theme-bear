@@ -14,7 +14,7 @@ const style = computed(() => handleBackground(props.image))
 </script>
 
 <template>
-  <div class="grid grid-cols-2 w-full h-full">
+  <div class="grid grid-cols-2 w-full h-full bg-paper">
     <div class="slidev-layout default image-right grid" :class="props.class">
       <div class="my-auto">
         <slot />

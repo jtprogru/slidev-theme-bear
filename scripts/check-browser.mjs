@@ -24,6 +24,12 @@ async function inspect(slide) {
   const obstacles = [...canvas.querySelectorAll('.bear-footer, .bear-mascot, .bear-logo')].filter(el => el.checkVisibility())
   if (canvas.offsetWidth !== 980 || canvas.offsetHeight !== 552)
     errors.push('Холст не 980 × 552')
+  const grid = slide.querySelector('.grid.grid-cols-2')
+  if (grid && grid.querySelector('[style*="background-image"]')) {
+    const style = getComputedStyle(grid)
+    if (hex(style.backgroundColor) !== hex(style.getPropertyValue('--bg')))
+      errors.push('Фон сетки изображений отличается от фона слайда')
+  }
   if (!layout) {
     if (slide.querySelectorAll('[style*="background-image"]').length !== 3)
       errors.push('Нет макета или сетки 3-images')

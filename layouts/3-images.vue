@@ -19,7 +19,7 @@ const bottomRight = computed(() => handleBackground(props.imageBottomRight))
 </script>
 
 <template>
-  <div class="grid grid-cols-2 grid-rows-2 w-full h-full gap-[var(--gap-lg)] px-[var(--slide-pad-inline)] py-[var(--slide-pad-block)]">
+  <div class="grid grid-cols-2 grid-rows-2 w-full h-full bg-paper gap-[var(--gap-lg)] px-[var(--slide-pad-inline)] py-[var(--slide-pad-block)]">
     <div class="row-span-2" :style="left" />
     <div :style="topRight" />
     <div :style="bottomRight" />

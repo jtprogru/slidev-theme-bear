@@ -15,7 +15,7 @@ const style = computed(() => handleBackground(props.image))
 </script>
 
 <template>
-  <div class="grid grid-cols-2 w-full h-full">
+  <div class="grid grid-cols-2 w-full h-full bg-paper">
     <div class="my-[var(--slide-pad-block)] ml-[var(--slide-pad-inline)]" :style="style" />
     <div class="slidev-layout default image-left" :class="props.class">
       <slot />
